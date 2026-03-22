@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>هدية خاصة</title>
+    <style>
+        body { background: #1a001a; color: white; text-align: center; font-family: Arial, sans-serif; overflow: hidden; }
+        .box { margin-top: 20%; padding: 20px; border: 2px solid #ff3385; display: inline-block; border-radius: 15px; }
+        input { padding: 10px; border-radius: 5px; border: none; }
+        button { padding: 10px 20px; background: #ff3385; color: white; border: none; cursor: pointer; border-radius: 5px; }
+        #content { display: none; }
+        .heart { position: fixed; color: #ff3385; font-size: 20px; animation: fall 3s linear infinite; }
+        @keyframes fall { to { transform: translateY(100vh); } }
+    </style>
+</head>
+<body>
+    <div id="login" class="box">
+        <h2>🔒 ادخل كلمة السر</h2>
+        <input type="password" id="pass" placeholder="Password...">
+        <button onclick="check()">فتح</button>
+    </div>
+
+    <div id="content">
+        <h1>أنت حياتي ❤️</h1>
+        <p>كل ثانية وأنتِ بخير..</p>
+        <div id="timer"></div>
+        </div>
+
+    <script>
+        function check() {
+            let p = document.getElementById('pass').value;
+            if(p === "my life") {
+                document.getElementById('login').style.display = "none";
+                document.getElementById('content').style.display = "block";
+                createHearts();
+            } else { alert("كلمة السر غلط يا بطل!"); }
+        }
+        function createHearts() {
+            setInterval(() => {
+                let h = document.createElement('div');
+                h.className = 'heart'; h.innerHTML = '❤️';
+                h.style.left = Math.random() * 100 + 'vw';
+                h.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                document.body.appendChild(h);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
